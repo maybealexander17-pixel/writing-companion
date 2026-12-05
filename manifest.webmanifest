@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Writing Companion",
+  "short_name": "Writing Room",
+  "description": "A quiet writing room with a pixel double preparing for Cambridge C2 Proficiency.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5ee",
+  "theme_color": "#f1f5ee",
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

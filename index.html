@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f5ee">
+  <meta name="description" content="A quiet writing room with a pixel double preparing for Cambridge C2 Proficiency.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Writing Companion">
+  <title>Writing Companion</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./pixel.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12v2h2v15H4V3zm0 2v13h12V7h-3V5zm2 4h7v2H8zm0 4h7v2H8z" fill-rule="evenodd"/></svg>
+        </span>
+        <span>Writing Companion</span>
+      </div>
+      <button class="button button-outline notes-button" id="open-notes" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span>Study log</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="frame room">
+    <div class="room-heading">
+      <h1>The writing room</h1>
+      <p>Write while your double prepares for Cambridge C2 Proficiency (CPE).</p>
+    </div>
+
+    <div class="workspace">
+      <aside class="companion" id="companion" data-motion="thinking" aria-labelledby="writer-name">
+        <div class="companion-header">
+          <div>
+            <p class="eyebrow">Cambridge CPE prep</p>
+            <h2 id="writer-name">Your double</h2>
+          </div>
+          <p class="writer-status" id="writer-status" role="status">At his desk</p>
+        </div>
+        <div class="scene">
+          <canvas id="pixel-room" width="176" height="100" role="img" aria-label="Your pixel double at the window desk in his desk sweater."></canvas>
+        </div>
+        <div class="assignment">
+          <p class="eyebrow assignment-stage" id="assignment-stage">Practice task 1 of 3</p>
+          <h3 id="assignment-title">The two-text essay</h3>
+          <p class="assignment-description" id="assignment-description">Plan a Part 1 essay that weighs arguments from two short texts.</p>
+          <div class="assignment-progress" title="Study task progress">
+            <progress id="assignment-progress" max="100" value="0" aria-label="Study task progress"></progress>
+            <span id="assignment-percent" aria-hidden="true">0%</span>
+          </div>
+        </div>
+        <div class="study-stats" aria-label="Study stats">
+          <div class="study-stat">
+            <label for="exam-odds">Perfect-score odds</label>
+            <strong id="odds-percent" aria-hidden="true">10%</strong>
+            <meter id="exam-odds" min="0" max="100" value="10" aria-describedby="odds-caption"></meter>
+            <small id="odds-caption">In-game</small>
+          </div>
+          <div class="study-stat">
+            <label for="motivation">Motivation</label>
+            <strong id="motivation-percent" aria-hidden="true">48%</strong>
+            <meter id="motivation" min="0" max="100" value="48"></meter>
+          </div>
+        </div>
+        <div class="companion-tools">
+          <button class="button button-outline" id="open-customize" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 2-1c0 3 4 3 4 0l2 1 5 4-3 4-2-2v11H8V10l-2 2-3-4 5-4Z"/></svg>
+            Outfits &amp; rooms
+          </button>
+        </div>
+      </aside>
+
+      <section class="desk" aria-label="Your writing desk">
+        <div class="modes" role="group" aria-label="Session mode">
+          <button class="mode" id="mode-write" type="button" aria-pressed="true" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8"/><path d="m10 14 1-4L19 2l3 3-8 8-4 1Z"/></svg>
+            Write here
+          </button>
+          <button class="mode" id="mode-timer" type="button" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+            Work elsewhere
+          </button>
+        </div>
+
+        <form class="session-bar" id="setup">
+          <div class="goal-field" id="goal-field">
+            <label for="word-goal">Word goal</label>
+            <div class="goal-input">
+              <input id="word-goal" name="word-goal" type="number" inputmode="numeric" min="1" max="99999" value="150" required disabled>
+              <span>new words</span>
+            </div>
+          </div>
+          <fieldset class="duration-field" id="duration-field" hidden>
+            <legend>Duration</legend>
+            <div class="durations">
+              <label><input type="radio" name="minutes" value="5"><span>5 min</span></label>
+              <label><input type="radio" name="minutes" value="15" checked><span>15 min</span></label>
+              <label><input type="radio" name="minutes" value="25"><span>25 min</span></label>
+            </div>
+          </fieldset>
+          <button class="button button-primary" id="start" type="submit" disabled>Start writing</button>
+        </form>
+
+        <div class="session-bar active-bar" id="active-session" hidden>
+          <p id="session-metric"></p>
+          <div class="session-actions">
+            <button type="button" class="button button-text" id="end-early">End early</button>
+            <button type="button" class="button button-outline finish-button" id="finish" hidden>Finish session</button>
+          </div>
+        </div>
+
+        <div class="draft-panel" id="draft-panel">
+          <div class="draft-content">
+            <div class="draft-header">
+              <label class="draft-title" for="draft">Your draft</label>
+              <select id="draft-kind" aria-label="Choose a draft" disabled>
+                <option value="telegram">Telegram post</option>
+                <option value="club">Speaking Club announcement</option>
+                <option value="cpe">CPE essay</option>
+                <option value="previous" hidden disabled>Previous draft</option>
+              </select>
+            </div>
+            <textarea id="draft" placeholder="Start anywhere…" spellcheck="true" disabled></textarea>
+          </div>
+          <div class="desk-footer">
+            <span class="word-count" id="word-count">0 words</span>
+            <div class="export-actions">
+              <button type="button" class="button button-text" id="copy" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                Copy
+              </button>
+              <button type="button" class="button button-text" id="download" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4-4 4 4 4-4M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></svg>
+                Download
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-panel" id="timer-panel" hidden>
+          <div class="timer-face">
+            <h2 id="timer-heading">A little time to write</h2>
+            <p id="clock" role="timer" aria-label="Time remaining">15:00</p>
+            <p id="timer-help">Start the timer, then switch to your writing app.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="room-footer">
+      <p id="storage-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></svg>
+        <span id="storage-text">Drafts and progress are saved on this device.</span>
+      </p>
+      <p id="feedback" role="status"></p>
+    </footer>
+    <noscript><p>Turn on JavaScript to start a session and save your draft.</p></noscript>
+  </main>
+
+  <dialog id="notes-dialog" aria-labelledby="notes-heading">
+    <div class="dialog-inner">
+      <h2 id="notes-heading">Study log</h2>
+      <div id="letters"></div>
+      <form method="dialog" class="dialog-actions">
+        <button class="button button-primary" autofocus>Back to the room</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="customize-dialog" aria-labelledby="customize-heading">
+    <div class="dialog-inner">
+      <h2 id="customize-heading">Outfits &amp; rooms</h2>
+      <p id="customize-progress"></p>
+      <p class="customize-hint">Finish sessions to raise your saved odds and unlock more.</p>
+      <div id="customize-items"></div>
+      <p id="customize-status" role="status"></p>
+      <form method="dialog" class="dialog-actions">
+        <button class="button button-primary" autofocus>Back to the room</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="end-dialog" aria-labelledby="end-heading" aria-describedby="end-description">
+    <div class="dialog-inner">
+      <h2 id="end-heading">End this session?</h2>
+      <p id="end-description">Your draft will stay here, and your double can try the same study task next time.</p>
+      <form method="dialog" class="dialog-actions">
+        <button class="button button-outline" value="keep" autofocus>Keep going</button>
+        <button class="button button-primary" value="end">End session</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
